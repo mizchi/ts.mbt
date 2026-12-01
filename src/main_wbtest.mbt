@@ -32,13 +32,17 @@ fn wbtest_tmp_project_benchmark_root(name : String) -> String {
 }
 
 ///|
-async test "mtsc JavaScript module exposes only the Vite graph checker ABI" {
+async test "mtsc JavaScript module preserves the Vite graph checker ABI" {
   let manifest = @fs.read_file("src/mtsc/moon.pkg").text() catch {
     e => fail("failed to read mtsc package manifest: \{e}")
   }
-  assert_true(manifest.contains("\"js_check_module_graph:checkModuleGraph\""))
-  assert_false(manifest.contains("check_source:checkSource"))
-  assert_false(manifest.contains("check_module_sources:checkModuleSources"))
+  let exports = @fs.read_file("src/mtsc/service_js.mbt").text() catch {
+    e => fail("failed to read the JS service exports: \{e}")
+  }
+  assert_true(manifest.contains("pkgtype(kind: \"foreign_library\")"))
+  assert_true(exports.contains("#export_name(\"checkModuleGraph\")"))
+  assert_false(exports.contains("#export_name(\"checkSource\")"))
+  assert_false(exports.contains("#export_name(\"checkModuleSources\")"))
 }
 
 ///|

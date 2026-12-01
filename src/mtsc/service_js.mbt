@@ -19,6 +19,7 @@
 
 ///|
 /// Every diagnostic for the program the host describes.
+#export_name("getProgramDiagnostics")
 pub fn js_get_program_diagnostics(
   host : MtscJsHost,
 ) -> FixedArray[MtscDiagnostic] {
@@ -27,6 +28,7 @@ pub fn js_get_program_diagnostics(
 
 ///|
 /// Type errors for one file.
+#export_name("getSemanticDiagnostics")
 pub fn js_get_semantic_diagnostics(
   host : MtscJsHost,
   file : String,
@@ -36,6 +38,7 @@ pub fn js_get_semantic_diagnostics(
 
 ///|
 /// Parse errors for one file.
+#export_name("getSyntacticDiagnostics")
 pub fn js_get_syntactic_diagnostics(
   host : MtscJsHost,
   file : String,
@@ -45,12 +48,14 @@ pub fn js_get_syntactic_diagnostics(
 
 ///|
 /// Every file in the program, roots plus what they reach.
+#export_name("getProgramFileNames")
 pub fn js_get_program_file_names(host : MtscJsHost) -> FixedArray[String] {
   FixedArray::from_array(get_program_file_names(host))
 }
 
 ///|
 /// Where one specifier resolves, as the loader would resolve it.
+#export_name("resolveModuleName")
 pub fn js_resolve_module_name(
   host : MtscJsHost,
   importer : String,
@@ -71,6 +76,7 @@ pub(all) struct MtscJsModuleGraph {
 /// The original string ABI, reading the graph through `MtscJsModuleGraph`
 /// so a plain JS array is accepted; the check itself is
 /// `check_module_graph`, unchanged.
+#export_name("checkModuleGraph")
 pub fn js_check_module_graph(graph : MtscJsModuleGraph) -> String {
   check_module_graph({
     modules: Array::from_fixed_array(graph.modules),

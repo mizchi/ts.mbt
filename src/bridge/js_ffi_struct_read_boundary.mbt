@@ -35,7 +35,7 @@ pub fn migrate_js_ffi_struct_reads(mbt : String) -> String {
       for name in line[ffi_struct_reads_marker.length():].split(" ") {
         let n = name.trim().to_owned()
         if n != "" {
-          structs.add(n)
+          structs.insert(n)
         }
       }
     } else {
@@ -204,7 +204,7 @@ fn js_ffi_read_convert(
   match t {
     Leaf => expr
     Struct(name) => {
-      used.add(name)
+      used.insert(name)
       "__ts_mbt_read_cast(\{js_ffi_read_helper_name(name)}(__ts_mbt_read_cast(\{expr})))"
     }
     // `FixedArray::map`, `Option::map` and the generated `Promise::map`.

@@ -564,7 +564,7 @@ fn js_ffi_declared_generic_type_names(mbt : String) -> Set[String] {
               .all(fn(c) {
                 c.is_ascii_alphabetic() || c.is_ascii_digit() || c == '_'
               }) {
-              names.add(name)
+              names.insert(name)
             }
           }
           None => ()
