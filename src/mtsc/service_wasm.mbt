@@ -139,30 +139,35 @@ fn wasm_diagnostics_json(ds : Array[MtscDiagnostic]) -> String {
 
 ///|
 /// `getProgramDiagnostics()`, as a JSON array of diagnostics.
+#export_name("getProgramDiagnostics")
 pub fn wasm_get_program_diagnostics() -> String {
   wasm_diagnostics_json(get_program_diagnostics(Imports))
 }
 
 ///|
 /// `getSemanticDiagnostics(fileName)`, as a JSON array.
+#export_name("getSemanticDiagnostics")
 pub fn wasm_get_semantic_diagnostics(file : String) -> String {
   wasm_diagnostics_json(get_semantic_diagnostics(Imports, file))
 }
 
 ///|
 /// `getSyntacticDiagnostics(fileName)`, as a JSON array.
+#export_name("getSyntacticDiagnostics")
 pub fn wasm_get_syntactic_diagnostics(file : String) -> String {
   wasm_diagnostics_json(get_syntactic_diagnostics(Imports, file))
 }
 
 ///|
 /// `getProgramFileNames()`, as a JSON array of paths.
+#export_name("getProgramFileNames")
 pub fn wasm_get_program_file_names() -> String {
   Json::array(get_program_file_names(Imports).map(Json::string)).stringify()
 }
 
 ///|
 /// `resolveModuleName(containingFile, moduleName)`, as a JSON object.
+#export_name("resolveModuleName")
 pub fn wasm_resolve_module_name(
   containing_file : String,
   specifier : String,

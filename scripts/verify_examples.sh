@@ -177,9 +177,7 @@ import {
   "$module_name" @sut,$js_import_line
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")
 EOF
 
   cat > "$smoke_dir/main.mbt"
@@ -211,9 +209,7 @@ import {
   "$module_name" @sut,
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")
 EOF
 
   cp examples/typescript-to-moonbit/typescript-ast/smoke/main.mbt "$smoke_dir/main.mbt"
@@ -1101,9 +1097,7 @@ import {
   "examples/typescript_to_moonbit_hono_server/internal/generated/hono__node_server" @sut_node_server,
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")
 EOF
 
   cp examples/typescript-to-moonbit/hono-server/smoke/main.mbt \
@@ -1119,7 +1113,7 @@ EOF
 
   # `moon test --target js` smoke: place the test in a non-main library
   # package so future moon doesn't reject blackbox tests under
-  # `is-main: true` packages.
+  # executable packages.
   mkdir -p "$root/lib"
   cat > "$root/lib/moon.pkg" <<'EOF'
 import {
@@ -1287,9 +1281,7 @@ import {
   "examples/typescript_to_moonbit_drizzle/internal/generated/drizzle_orm" @sut,
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")
 EOF
 
   cp examples/typescript-to-moonbit/drizzle/smoke/main.mbt \

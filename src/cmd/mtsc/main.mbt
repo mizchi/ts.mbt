@@ -1340,7 +1340,7 @@ fn mtsc_is_module_path(path : String) -> Bool {
 }
 
 ///|
-#cfg(any(target="native", target="llvm"))
+#cfg(target="native")
 extern "c" fn mtsc_native_exit(code : Int32) = "exit"
 
 ///|
@@ -1371,7 +1371,7 @@ fn mtsc_wasm_gc_exit(code : Int32) -> Unit = "__moonbit_sys_unstable" "exit"
 /// distinguishes "diagnostics, nothing written" (1) from "diagnostics,
 /// written anyway" (2), and a compile that exits the process cannot be
 /// re-run, which is the whole of `--watch`.
-#cfg(any(target="native", target="llvm"))
+#cfg(target="native")
 fn mtsc_exit(code : Int32) -> Unit {
   mtsc_native_exit(code)
 }
@@ -1405,7 +1405,7 @@ fn mtsc_exit(code : Int32) -> Unit {
 /// and a pointer are passed in the same register, so `0L` arrives as
 /// `NULL` — the same assumption the `exit` binding above already makes
 /// about an `Int` argument.
-#cfg(any(target="native", target="llvm"))
+#cfg(target="native")
 extern "c" fn mtsc_native_fflush(stream : Int64) -> Int32 = "fflush"
 
 ///|
@@ -1420,7 +1420,7 @@ extern "c" fn mtsc_native_fflush(stream : Int64) -> Int32 = "fflush"
 /// without it, nothing does.
 ///
 /// A one-shot compile does not need this, because exiting flushes.
-#cfg(any(target="native", target="llvm"))
+#cfg(target="native")
 fn mtsc_flush_stdout() -> Unit {
   let _ = mtsc_native_fflush(0L)
 }
@@ -1428,7 +1428,7 @@ fn mtsc_flush_stdout() -> Unit {
 ///|
 /// Nothing to flush: `console.log` is unbuffered, and the wasm targets
 /// have no stdio layer of their own.
-#cfg(not(any(target="native", target="llvm")))
+#cfg(not(target="native"))
 fn mtsc_flush_stdout() -> Unit {
 
 }

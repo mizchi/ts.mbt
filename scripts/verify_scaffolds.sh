@@ -417,9 +417,7 @@ import {
   "$module_name" @sut,$js_import_line
 }
 
-options(
-  "is-main": true,
-)
+pkgtype(kind: "executable")
 EOF
 
   cat > "$smoke_dir/main.mbt"

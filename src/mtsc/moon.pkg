@@ -4,6 +4,8 @@ import {
   "mizchi/ts/parser",
 }
 
+pkgtype(kind: "foreign_library")
+
 options(
   // `host_js.mbt` is `extern "js"` end to end and `service_js.mbt` names
   // the external host type, so neither can compile for a non-JS backend.
@@ -30,14 +32,6 @@ options(
       // `ts.LanguageService` methods they correspond to. They return
       // arrays of plain objects rather than strings, which the string
       // ABI could not do and which is what an editor or overlay needs.
-      "exports": [
-        "js_check_module_graph:checkModuleGraph",
-        "js_get_program_diagnostics:getProgramDiagnostics",
-        "js_get_semantic_diagnostics:getSemanticDiagnostics",
-        "js_get_syntactic_diagnostics:getSyntacticDiagnostics",
-        "js_get_program_file_names:getProgramFileNames",
-        "js_resolve_module_name:resolveModuleName",
-      ],
       "format": "esm",
     },
     // The same surface for a runtime that loads a `.wasm`. Every answer
@@ -46,15 +40,6 @@ options(
     // `use-js-builtin-string` makes a MoonBit `String` a JS string at
     // the boundary, which needs the engine's `js-string` builtins (Wasm
     // GC plus `WebAssembly.compile(bytes, { builtins: ["js-string"] })`).
-    "wasm-gc": {
-      "exports": [
-        "wasm_get_program_diagnostics:getProgramDiagnostics",
-        "wasm_get_semantic_diagnostics:getSemanticDiagnostics",
-        "wasm_get_syntactic_diagnostics:getSyntacticDiagnostics",
-        "wasm_get_program_file_names:getProgramFileNames",
-        "wasm_resolve_module_name:resolveModuleName",
-      ],
-      "use-js-builtin-string": true,
-    },
+    "wasm-gc": { "use-js-builtin-string": true },
   },
 )
